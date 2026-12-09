@@ -32,12 +32,17 @@ final class LinkChecker {
 			'headers'     => array( 'User-Agent' => 'WatchSpire-LinkScanner/1.0 (+' . home_url( '/' ) . ')' ),
 		);
 
-		$response = wp_remote_head( $absolute, $args );
+		// The wp_safe_remote_*() variants refuse private, loopback and
+		// link-local addresses (including on every redirect), except for this
+		// site's own host. The URLs come from published content, which users
+		// below admin can write, so plain wp_remote_*() would let them make
+		// the server probe internal hosts and cloud metadata endpoints.
+		$response = wp_safe_remote_head( $absolute, $args );
 		$code     = is_wp_error( $response ) ? null : (int) wp_remote_retrieve_response_code( $response );
 
 		// Some servers don't implement HEAD correctly; fall back to GET.
 		if ( is_wp_error( $response ) || ! $code || $code >= 400 || 405 === $code ) {
-			$response = wp_remote_get( $absolute, $args );
+			$response = wp_safe_remote_get( $absolute, $args );
 			$code     = is_wp_error( $response ) ? null : (int) wp_remote_retrieve_response_code( $response );
 		}
 

@@ -85,10 +85,23 @@ final class HttpErrorMonitor extends AbstractMonitor {
 		$this->repo->record_hit( $url, $status, $referrer, $user_agent );
 	}
 
+	/**
+	 * The requested URL, on this site's own host.
+	 *
+	 * The host comes from home_url(), not the Host header: the visitor sets
+	 * that header, so trusting it would let anyone plant another domain in the
+	 * error log and the alert emails. esc_url_raw() keeps percent-encoding in
+	 * the path, which sanitize_text_field() would strip.
+	 */
 	private function current_url(): string {
+		$home   = wp_parse_url( home_url() );
 		$scheme = is_ssl() ? 'https://' : 'http://';
-		$host   = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : wp_parse_url( home_url(), PHP_URL_HOST );
-		$uri    = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
+		$host   = ( $home['host'] ?? '' ) . ( isset( $home['port'] ) ? ':' . (int) $home['port'] : '' );
+		$uri    = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised by esc_url_raw().
+
+		if ( '' === $uri || '/' !== $uri[0] ) {
+			$uri = '/' . ltrim( $uri, '/' );
+		}
 
 		return $scheme . $host . $uri;
 	}

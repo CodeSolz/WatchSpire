@@ -2,9 +2,9 @@
 Contributors: codesolz, m.tuhin
 Tags: contact form, email delivery, uptime monitor, broken links, server errors
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -385,6 +385,14 @@ Data and privacy controls are available from WatchSpire settings.
 4. **Settings** — alert email, key page, weekly summary, monitor intervals, auto-resolve, data retention, export, link scanning, and a plain summary of what does and does not leave your site.
 
 == Changelog ==
+
+= 1.0.2 =
+
+* Security: The Broken Links scanner no longer requests private, loopback or link-local addresses (such as 127.0.0.1, 10.x.x.x or 169.254.169.254) found in published content. Anyone who can publish a post could otherwise have made your server probe your internal network. Your own site is still checked. Such links now show as unreachable; a developer can allow a specific internal host with WordPress's `http_request_host_is_external` filter.
+* Security: Logged 404 and server-error URLs now always use your site's own domain. Before, the domain came from the visitor's Host header, so a crafted request could place another domain in the error list and in alert emails.
+* Fix: Logged 404 URLs keep their percent-encoding (for example %20) instead of having it stripped.
+* Fix: A malformed settings submission can no longer cause a fatal PHP error.
+* Tested with WordPress 7.2. No WordPress function or hook that 7.2 marks as deprecated is in use.
 
 = 1.0.1 =
 

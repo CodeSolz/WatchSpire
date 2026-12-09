@@ -1,5 +1,12 @@
 # Watchspire Changelog
 
+### Version: 1.0.2 ###
+* **Security:** The Broken Links scanner now uses `wp_safe_remote_head()` / `wp_safe_remote_get()`, so it no longer requests private, loopback or link-local addresses (such as 127.0.0.1, 10.x.x.x or 169.254.169.254) found in published content, including through redirects. Anyone who can publish a post could otherwise have made the server probe the internal network. The site's own host is still checked. Such links now show as unreachable; allow a specific internal host with the `http_request_host_is_external` filter.
+* **Security:** Logged 404 and server-error URLs are built from `home_url()`'s host instead of the visitor-controlled `Host` header, so a crafted request can no longer place another domain in the error list and alert emails.
+* **Fix:** Logged 404 URLs keep their percent-encoding: the request path is sanitised with `esc_url_raw()` instead of `sanitize_text_field()`, which stripped sequences such as `%20`.
+* **Fix:** Settings sanitisation drops non-string values for the alert email, mail test address and key page, which previously caused a fatal `TypeError` on PHP 8.
+* **Compatibility:** Tested with WordPress 7.2. No WordPress function or hook that 7.2 marks as deprecated is in use.
+
 ### Version: 1.0.1 ###
 * **New:** About Us page at the end of the WatchSpire menu: what this plugin does, where to get help, and the other CodeSolz plugins. Its icons ship with the plugin, so the page loads nothing from outside your site.
 

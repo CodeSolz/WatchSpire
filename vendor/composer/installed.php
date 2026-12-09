@@ -3,7 +3,7 @@
         'name' => 'watchspire/watchspire',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'a6de50013ec42bd1b82382fb5e8099b99109c182',
+        'reference' => 'c30c5ec70a729edd5cb1f0fd4ce1ad0b6b9542ba',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'watchspire/watchspire' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'a6de50013ec42bd1b82382fb5e8099b99109c182',
+            'reference' => 'c30c5ec70a729edd5cb1f0fd4ce1ad0b6b9542ba',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -55,6 +55,14 @@ final class Settings {
 	public function sanitize( $input ): array {
 		$input    = is_array( $input ) ? $input : array();
 		$existing = SettingsSupport::all();
+
+		// trim() and friends throw a TypeError on PHP 8 when given an array,
+		// so a malformed field must not reach them.
+		foreach ( array( 'alert_email', 'mail_test_address', 'uptime_key_page' ) as $text_key ) {
+			if ( isset( $input[ $text_key ] ) && ! is_string( $input[ $text_key ] ) ) {
+				unset( $input[ $text_key ] );
+			}
+		}
 		$out      = $existing;
 
 		if ( isset( $input['alert_email'] ) && '' !== trim( $input['alert_email'] ) ) {
